@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Booking Data Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">₹ INR</span>
+    <h1>Travel Booking Data Organizer</h1>
+    <p>Add, search, update and cancel bookings. Data is handled by a Python (Flask) backend and saved in a CSV file.</p>
+  </header>
+
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><span>Total bookings</span><b id="sTotal">0</b></div>
+    <div class="stat"><span>Confirmed</span><b id="sConf">0</b></div>
+    <div class="stat"><span>Cancelled</span><b id="sCanc">0</b></div>
+    <div class="stat"><span>Total revenue</span><b id="sRev">₹0</b></div>
+    <div class="stat"><span>Most visited destination</span><b id="sTop">-</b></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="formTitle">Add a booking</h2>
+    <p class="sub">Fill in the passenger and trip details.</p>
+    <form id="form" novalidate>
+      <div><label for="name">Passenger name</label><input id="name" required></div>
+      <div><label for="type">Travel type</label>
+        <select id="type"><option>Flight</option><option>Train</option><option>Bus</option><option>Hotel</option></select></div>
+      <div><label for="source">Source (from)</label><input id="source" required></div>
+      <div><label for="dest">Destination (to)</label><input id="dest" required></div>
+      <div><label for="date">Travel date</label><input id="date" type="date" required></div>
+      <div><label for="fare">Fare (₹)</label><input id="fare" type="number" min="1" step="any" required></div>
+      <p id="msg" role="alert"></p>
+      <div class="actions">
+        <button class="primary" type="submit" id="saveBtn">Add booking</button>
+        <button class="ghost" type="button" id="cancelEdit" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>All bookings</h2>
+    <p class="sub">Search by passenger, place or date, and sort the list.</p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search passenger, source, destination or date" aria-label="Search bookings">
+      <select id="sort" aria-label="Sort bookings">
+        <option value="id">Sort: Booking ID</option>
+        <option value="date">Sort: Travel date</option>
+        <option value="fare">Sort: Fare (high to low)</option>
+      </select>
+      <a class="ghost btn" href="/api/export">Download CSV</a>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <footer>Travel Booking Management System · IT Workshop (Python) mini project · Flask backend</footer>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
